@@ -1,0 +1,15 @@
+import { createFileRoute, redirect } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/")({
+  ssr: false,
+  beforeLoad: async () => {
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { data } = await supabase.auth.getUser();
+    if (data.user) throw redirect({ to: "/dashboard" });
+    throw redirect({ to: "/auth" });
+  },
+  head: () => ({
+    meta: [{ title: "Welcome to HRMS" }],
+  }),
+  component: () => null,
+});
