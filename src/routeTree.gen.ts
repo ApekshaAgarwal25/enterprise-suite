@@ -9,77 +9,93 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ScanIdRouteImport } from './routes/scan.$id'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
-import { Route as AuthenticatedRecruitmentRouteImport } from './routes/_authenticated/recruitment'
-import { Route as AuthenticatedPayrollRouteImport } from './routes/_authenticated/payroll'
-import { Route as AuthenticatedHrmsRouteImport } from './routes/_authenticated/hrms'
-import { Route as AuthenticatedEmployeesRouteImport } from './routes/_authenticated/employees'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedAttendanceRouteImport } from './routes/_authenticated/attendance'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAnnouncementsRouteImport } from './routes/_authenticated/announcements'
-import { Route as AuthenticatedReportsIndexRouteImport } from './routes/_authenticated/reports.index'
-import { Route as AuthenticatedRecruitmentIndexRouteImport } from './routes/_authenticated/recruitment.index'
-import { Route as AuthenticatedPayrollIndexRouteImport } from './routes/_authenticated/payroll.index'
-import { Route as AuthenticatedItAssetsIndexRouteImport } from './routes/_authenticated/it-assets.index'
-import { Route as AuthenticatedEmployeesIndexRouteImport } from './routes/_authenticated/employees.index'
+import { Route as AuthenticatedAttendanceRouteImport } from './routes/_authenticated/attendance'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedEmployeesRouteImport } from './routes/_authenticated/employees'
+import { Route as AuthenticatedHrmsRouteImport } from './routes/_authenticated/hrms'
+import { Route as AuthenticatedPayrollRouteImport } from './routes/_authenticated/payroll'
+import { Route as AuthenticatedRecruitmentRouteImport } from './routes/_authenticated/recruitment'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as ScanIdRouteImport } from './routes/scan.$id'
 import { Route as AuthenticatedAttendanceIndexRouteImport } from './routes/_authenticated/attendance.index'
-import { Route as AuthenticatedReportsPayrollRouteImport } from './routes/_authenticated/reports.payroll'
-import { Route as AuthenticatedReportsHeadcountRouteImport } from './routes/_authenticated/reports.headcount'
-import { Route as AuthenticatedRecruitmentPipelineRouteImport } from './routes/_authenticated/recruitment.pipeline'
-import { Route as AuthenticatedPayrollSummaryRouteImport } from './routes/_authenticated/payroll.summary'
-import { Route as AuthenticatedPayrollStructuresRouteImport } from './routes/_authenticated/payroll.structures'
-import { Route as AuthenticatedItAssetsReportsRouteImport } from './routes/_authenticated/it-assets.reports'
-import { Route as AuthenticatedItAssetsRegisterRouteImport } from './routes/_authenticated/it-assets.register'
-import { Route as AuthenticatedItAssetsLocationsRouteImport } from './routes/_authenticated/it-assets.locations'
-import { Route as AuthenticatedItAssetsDashboardRouteImport } from './routes/_authenticated/it-assets.dashboard'
-import { Route as AuthenticatedEmployeesNewRouteImport } from './routes/_authenticated/employees.new'
-import { Route as AuthenticatedEmployeesDepartmentsRouteImport } from './routes/_authenticated/employees.departments'
-import { Route as AuthenticatedEmployeesIdRouteImport } from './routes/_authenticated/employees.$id'
-import { Route as AuthenticatedAttendanceLeaveRouteImport } from './routes/_authenticated/attendance.leave'
-import { Route as AuthenticatedAttendanceHolidaysRouteImport } from './routes/_authenticated/attendance.holidays'
-import { Route as AuthenticatedAttendanceHistoryRouteImport } from './routes/_authenticated/attendance.history'
 import { Route as AuthenticatedAttendanceBalancesRouteImport } from './routes/_authenticated/attendance.balances'
-import { Route as AuthenticatedRecruitmentCandidatesIndexRouteImport } from './routes/_authenticated/recruitment.candidates.index'
-import { Route as AuthenticatedPayrollPayslipsIndexRouteImport } from './routes/_authenticated/payroll.payslips.index'
-import { Route as AuthenticatedItAssetsRequestsIndexRouteImport } from './routes/_authenticated/it-assets.requests.index'
-import { Route as AuthenticatedRecruitmentCandidatesIdRouteImport } from './routes/_authenticated/recruitment.candidates.$id'
-import { Route as AuthenticatedPayrollPayslipsIdRouteImport } from './routes/_authenticated/payroll.payslips.$id'
-import { Route as AuthenticatedItAssetsRequestsIdRouteImport } from './routes/_authenticated/it-assets.requests.$id'
-import { Route as AuthenticatedItAssetsAssetsIdRouteImport } from './routes/_authenticated/it-assets.assets.$id'
+import { Route as AuthenticatedAttendanceHistoryRouteImport } from './routes/_authenticated/attendance.history'
+import { Route as AuthenticatedAttendanceHolidaysRouteImport } from './routes/_authenticated/attendance.holidays'
+import { Route as AuthenticatedAttendanceLeaveRouteImport } from './routes/_authenticated/attendance.leave'
+import { Route as AuthenticatedEmployeesIndexRouteImport } from './routes/_authenticated/employees.index'
+import { Route as AuthenticatedEmployeesIdRouteImport } from './routes/_authenticated/employees.$id'
+import { Route as AuthenticatedEmployeesDepartmentsRouteImport } from './routes/_authenticated/employees.departments'
+import { Route as AuthenticatedEmployeesNewRouteImport } from './routes/_authenticated/employees.new'
+import { Route as AuthenticatedItAssetsIndexRouteImport } from './routes/_authenticated/it-assets.index'
+import { Route as AuthenticatedItAssetsDashboardRouteImport } from './routes/_authenticated/it-assets.dashboard'
+import { Route as AuthenticatedItAssetsLocationsRouteImport } from './routes/_authenticated/it-assets.locations'
+import { Route as AuthenticatedItAssetsRegisterRouteImport } from './routes/_authenticated/it-assets.register'
+import { Route as AuthenticatedItAssetsReportsRouteImport } from './routes/_authenticated/it-assets.reports'
+import { Route as AuthenticatedPayrollIndexRouteImport } from './routes/_authenticated/payroll.index'
+import { Route as AuthenticatedPayrollStructuresRouteImport } from './routes/_authenticated/payroll.structures'
+import { Route as AuthenticatedPayrollSummaryRouteImport } from './routes/_authenticated/payroll.summary'
+import { Route as AuthenticatedRecruitmentIndexRouteImport } from './routes/_authenticated/recruitment.index'
+import { Route as AuthenticatedRecruitmentPipelineRouteImport } from './routes/_authenticated/recruitment.pipeline'
+import { Route as AuthenticatedReportsIndexRouteImport } from './routes/_authenticated/reports.index'
+import { Route as AuthenticatedReportsHeadcountRouteImport } from './routes/_authenticated/reports.headcount'
+import { Route as AuthenticatedReportsPayrollRouteImport } from './routes/_authenticated/reports.payroll'
 import { Route as AuthenticatedEmployeesIdEditRouteImport } from './routes/_authenticated/employees.$id.edit'
+import { Route as AuthenticatedItAssetsAssetsIdRouteImport } from './routes/_authenticated/it-assets.assets.$id'
+import { Route as AuthenticatedItAssetsRequestsIndexRouteImport } from './routes/_authenticated/it-assets.requests.index'
+import { Route as AuthenticatedItAssetsRequestsIdRouteImport } from './routes/_authenticated/it-assets.requests.$id'
+import { Route as AuthenticatedPayrollPayslipsIndexRouteImport } from './routes/_authenticated/payroll.payslips.index'
+import { Route as AuthenticatedPayrollPayslipsIdRouteImport } from './routes/_authenticated/payroll.payslips.$id'
+import { Route as AuthenticatedRecruitmentCandidatesIndexRouteImport } from './routes/_authenticated/recruitment.candidates.index'
+import { Route as AuthenticatedRecruitmentCandidatesIdRouteImport } from './routes/_authenticated/recruitment.candidates.$id'
 
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ScanIdRoute = ScanIdRouteImport.update({
-  id: '/scan/$id',
-  path: '/scan/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AuthenticatedAnnouncementsRoute =
+  AuthenticatedAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAttendanceRoute = AuthenticatedAttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEmployeesRoute = AuthenticatedEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHrmsRoute = AuthenticatedHrmsRouteImport.update({
+  id: '/hrms',
+  path: '/hrms',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPayrollRoute = AuthenticatedPayrollRouteImport.update({
+  id: '/payroll',
+  path: '/payroll',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedRecruitmentRoute =
@@ -88,161 +104,25 @@ const AuthenticatedRecruitmentRoute =
     path: '/recruitment',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedPayrollRoute = AuthenticatedPayrollRouteImport.update({
-  id: '/payroll',
-  path: '/payroll',
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedHrmsRoute = AuthenticatedHrmsRouteImport.update({
-  id: '/hrms',
-  path: '/hrms',
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedEmployeesRoute = AuthenticatedEmployeesRouteImport.update({
-  id: '/employees',
-  path: '/employees',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const ScanIdRoute = ScanIdRouteImport.update({
+  id: '/scan/$id',
+  path: '/scan/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAttendanceRoute = AuthenticatedAttendanceRouteImport.update({
-  id: '/attendance',
-  path: '/attendance',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAnnouncementsRoute =
-  AuthenticatedAnnouncementsRouteImport.update({
-    id: '/announcements',
-    path: '/announcements',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedReportsIndexRoute =
-  AuthenticatedReportsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedReportsRoute,
-  } as any)
-const AuthenticatedRecruitmentIndexRoute =
-  AuthenticatedRecruitmentIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedRecruitmentRoute,
-  } as any)
-const AuthenticatedPayrollIndexRoute =
-  AuthenticatedPayrollIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedPayrollRoute,
-  } as any)
-const AuthenticatedItAssetsIndexRoute =
-  AuthenticatedItAssetsIndexRouteImport.update({
-    id: '/it-assets/',
-    path: '/it-assets/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedEmployeesIndexRoute =
-  AuthenticatedEmployeesIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedEmployeesRoute,
-  } as any)
 const AuthenticatedAttendanceIndexRoute =
   AuthenticatedAttendanceIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => AuthenticatedAttendanceRoute,
-  } as any)
-const AuthenticatedReportsPayrollRoute =
-  AuthenticatedReportsPayrollRouteImport.update({
-    id: '/payroll',
-    path: '/payroll',
-    getParentRoute: () => AuthenticatedReportsRoute,
-  } as any)
-const AuthenticatedReportsHeadcountRoute =
-  AuthenticatedReportsHeadcountRouteImport.update({
-    id: '/headcount',
-    path: '/headcount',
-    getParentRoute: () => AuthenticatedReportsRoute,
-  } as any)
-const AuthenticatedRecruitmentPipelineRoute =
-  AuthenticatedRecruitmentPipelineRouteImport.update({
-    id: '/pipeline',
-    path: '/pipeline',
-    getParentRoute: () => AuthenticatedRecruitmentRoute,
-  } as any)
-const AuthenticatedPayrollSummaryRoute =
-  AuthenticatedPayrollSummaryRouteImport.update({
-    id: '/summary',
-    path: '/summary',
-    getParentRoute: () => AuthenticatedPayrollRoute,
-  } as any)
-const AuthenticatedPayrollStructuresRoute =
-  AuthenticatedPayrollStructuresRouteImport.update({
-    id: '/structures',
-    path: '/structures',
-    getParentRoute: () => AuthenticatedPayrollRoute,
-  } as any)
-const AuthenticatedItAssetsReportsRoute =
-  AuthenticatedItAssetsReportsRouteImport.update({
-    id: '/it-assets/reports',
-    path: '/it-assets/reports',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedItAssetsRegisterRoute =
-  AuthenticatedItAssetsRegisterRouteImport.update({
-    id: '/it-assets/register',
-    path: '/it-assets/register',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedItAssetsLocationsRoute =
-  AuthenticatedItAssetsLocationsRouteImport.update({
-    id: '/it-assets/locations',
-    path: '/it-assets/locations',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedItAssetsDashboardRoute =
-  AuthenticatedItAssetsDashboardRouteImport.update({
-    id: '/it-assets/dashboard',
-    path: '/it-assets/dashboard',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedEmployeesNewRoute =
-  AuthenticatedEmployeesNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => AuthenticatedEmployeesRoute,
-  } as any)
-const AuthenticatedEmployeesDepartmentsRoute =
-  AuthenticatedEmployeesDepartmentsRouteImport.update({
-    id: '/departments',
-    path: '/departments',
-    getParentRoute: () => AuthenticatedEmployeesRoute,
-  } as any)
-const AuthenticatedEmployeesIdRoute =
-  AuthenticatedEmployeesIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedEmployeesRoute,
-  } as any)
-const AuthenticatedAttendanceLeaveRoute =
-  AuthenticatedAttendanceLeaveRouteImport.update({
-    id: '/leave',
-    path: '/leave',
-    getParentRoute: () => AuthenticatedAttendanceRoute,
-  } as any)
-const AuthenticatedAttendanceHolidaysRoute =
-  AuthenticatedAttendanceHolidaysRouteImport.update({
-    id: '/holidays',
-    path: '/holidays',
-    getParentRoute: () => AuthenticatedAttendanceRoute,
-  } as any)
-const AuthenticatedAttendanceHistoryRoute =
-  AuthenticatedAttendanceHistoryRouteImport.update({
-    id: '/history',
-    path: '/history',
     getParentRoute: () => AuthenticatedAttendanceRoute,
   } as any)
 const AuthenticatedAttendanceBalancesRoute =
@@ -251,41 +131,131 @@ const AuthenticatedAttendanceBalancesRoute =
     path: '/balances',
     getParentRoute: () => AuthenticatedAttendanceRoute,
   } as any)
-const AuthenticatedRecruitmentCandidatesIndexRoute =
-  AuthenticatedRecruitmentCandidatesIndexRouteImport.update({
-    id: '/candidates/',
-    path: '/candidates/',
-    getParentRoute: () => AuthenticatedRecruitmentRoute,
+const AuthenticatedAttendanceHistoryRoute =
+  AuthenticatedAttendanceHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => AuthenticatedAttendanceRoute,
   } as any)
-const AuthenticatedPayrollPayslipsIndexRoute =
-  AuthenticatedPayrollPayslipsIndexRouteImport.update({
-    id: '/payslips/',
-    path: '/payslips/',
-    getParentRoute: () => AuthenticatedPayrollRoute,
+const AuthenticatedAttendanceHolidaysRoute =
+  AuthenticatedAttendanceHolidaysRouteImport.update({
+    id: '/holidays',
+    path: '/holidays',
+    getParentRoute: () => AuthenticatedAttendanceRoute,
   } as any)
-const AuthenticatedItAssetsRequestsIndexRoute =
-  AuthenticatedItAssetsRequestsIndexRouteImport.update({
-    id: '/it-assets/requests/',
-    path: '/it-assets/requests/',
+const AuthenticatedAttendanceLeaveRoute =
+  AuthenticatedAttendanceLeaveRouteImport.update({
+    id: '/leave',
+    path: '/leave',
+    getParentRoute: () => AuthenticatedAttendanceRoute,
+  } as any)
+const AuthenticatedEmployeesIndexRoute =
+  AuthenticatedEmployeesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedEmployeesRoute,
+  } as any)
+const AuthenticatedEmployeesIdRoute =
+  AuthenticatedEmployeesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedEmployeesRoute,
+  } as any)
+const AuthenticatedEmployeesDepartmentsRoute =
+  AuthenticatedEmployeesDepartmentsRouteImport.update({
+    id: '/departments',
+    path: '/departments',
+    getParentRoute: () => AuthenticatedEmployeesRoute,
+  } as any)
+const AuthenticatedEmployeesNewRoute =
+  AuthenticatedEmployeesNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedEmployeesRoute,
+  } as any)
+const AuthenticatedItAssetsIndexRoute =
+  AuthenticatedItAssetsIndexRouteImport.update({
+    id: '/it-assets/',
+    path: '/it-assets/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedRecruitmentCandidatesIdRoute =
-  AuthenticatedRecruitmentCandidatesIdRouteImport.update({
-    id: '/candidates/$id',
-    path: '/candidates/$id',
-    getParentRoute: () => AuthenticatedRecruitmentRoute,
+const AuthenticatedItAssetsDashboardRoute =
+  AuthenticatedItAssetsDashboardRouteImport.update({
+    id: '/it-assets/dashboard',
+    path: '/it-assets/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedPayrollPayslipsIdRoute =
-  AuthenticatedPayrollPayslipsIdRouteImport.update({
-    id: '/payslips/$id',
-    path: '/payslips/$id',
+const AuthenticatedItAssetsLocationsRoute =
+  AuthenticatedItAssetsLocationsRouteImport.update({
+    id: '/it-assets/locations',
+    path: '/it-assets/locations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedItAssetsRegisterRoute =
+  AuthenticatedItAssetsRegisterRouteImport.update({
+    id: '/it-assets/register',
+    path: '/it-assets/register',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedItAssetsReportsRoute =
+  AuthenticatedItAssetsReportsRouteImport.update({
+    id: '/it-assets/reports',
+    path: '/it-assets/reports',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPayrollIndexRoute =
+  AuthenticatedPayrollIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => AuthenticatedPayrollRoute,
   } as any)
-const AuthenticatedItAssetsRequestsIdRoute =
-  AuthenticatedItAssetsRequestsIdRouteImport.update({
-    id: '/it-assets/requests/$id',
-    path: '/it-assets/requests/$id',
-    getParentRoute: () => AuthenticatedRouteRoute,
+const AuthenticatedPayrollStructuresRoute =
+  AuthenticatedPayrollStructuresRouteImport.update({
+    id: '/structures',
+    path: '/structures',
+    getParentRoute: () => AuthenticatedPayrollRoute,
+  } as any)
+const AuthenticatedPayrollSummaryRoute =
+  AuthenticatedPayrollSummaryRouteImport.update({
+    id: '/summary',
+    path: '/summary',
+    getParentRoute: () => AuthenticatedPayrollRoute,
+  } as any)
+const AuthenticatedRecruitmentIndexRoute =
+  AuthenticatedRecruitmentIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedRecruitmentRoute,
+  } as any)
+const AuthenticatedRecruitmentPipelineRoute =
+  AuthenticatedRecruitmentPipelineRouteImport.update({
+    id: '/pipeline',
+    path: '/pipeline',
+    getParentRoute: () => AuthenticatedRecruitmentRoute,
+  } as any)
+const AuthenticatedReportsIndexRoute =
+  AuthenticatedReportsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedReportsRoute,
+  } as any)
+const AuthenticatedReportsHeadcountRoute =
+  AuthenticatedReportsHeadcountRouteImport.update({
+    id: '/headcount',
+    path: '/headcount',
+    getParentRoute: () => AuthenticatedReportsRoute,
+  } as any)
+const AuthenticatedReportsPayrollRoute =
+  AuthenticatedReportsPayrollRouteImport.update({
+    id: '/payroll',
+    path: '/payroll',
+    getParentRoute: () => AuthenticatedReportsRoute,
+  } as any)
+const AuthenticatedEmployeesIdEditRoute =
+  AuthenticatedEmployeesIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AuthenticatedEmployeesIdRoute,
   } as any)
 const AuthenticatedItAssetsAssetsIdRoute =
   AuthenticatedItAssetsAssetsIdRouteImport.update({
@@ -293,11 +263,41 @@ const AuthenticatedItAssetsAssetsIdRoute =
     path: '/it-assets/assets/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedEmployeesIdEditRoute =
-  AuthenticatedEmployeesIdEditRouteImport.update({
-    id: '/edit',
-    path: '/edit',
-    getParentRoute: () => AuthenticatedEmployeesIdRoute,
+const AuthenticatedItAssetsRequestsIndexRoute =
+  AuthenticatedItAssetsRequestsIndexRouteImport.update({
+    id: '/it-assets/requests/',
+    path: '/it-assets/requests/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedItAssetsRequestsIdRoute =
+  AuthenticatedItAssetsRequestsIdRouteImport.update({
+    id: '/it-assets/requests/$id',
+    path: '/it-assets/requests/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPayrollPayslipsIndexRoute =
+  AuthenticatedPayrollPayslipsIndexRouteImport.update({
+    id: '/payslips/',
+    path: '/payslips/',
+    getParentRoute: () => AuthenticatedPayrollRoute,
+  } as any)
+const AuthenticatedPayrollPayslipsIdRoute =
+  AuthenticatedPayrollPayslipsIdRouteImport.update({
+    id: '/payslips/$id',
+    path: '/payslips/$id',
+    getParentRoute: () => AuthenticatedPayrollRoute,
+  } as any)
+const AuthenticatedRecruitmentCandidatesIndexRoute =
+  AuthenticatedRecruitmentCandidatesIndexRouteImport.update({
+    id: '/candidates/',
+    path: '/candidates/',
+    getParentRoute: () => AuthenticatedRecruitmentRoute,
+  } as any)
+const AuthenticatedRecruitmentCandidatesIdRoute =
+  AuthenticatedRecruitmentCandidatesIdRouteImport.update({
+    id: '/candidates/$id',
+    path: '/candidates/$id',
+    getParentRoute: () => AuthenticatedRecruitmentRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -569,11 +569,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -583,67 +583,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/scan/$id': {
-      id: '/scan/$id'
-      path: '/scan/$id'
-      fullPath: '/scan/$id'
-      preLoaderRoute: typeof ScanIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/reports': {
-      id: '/_authenticated/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof AuthenticatedReportsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/recruitment': {
-      id: '/_authenticated/recruitment'
-      path: '/recruitment'
-      fullPath: '/recruitment'
-      preLoaderRoute: typeof AuthenticatedRecruitmentRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/payroll': {
-      id: '/_authenticated/payroll'
-      path: '/payroll'
-      fullPath: '/payroll'
-      preLoaderRoute: typeof AuthenticatedPayrollRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/hrms': {
-      id: '/_authenticated/hrms'
-      path: '/hrms'
-      fullPath: '/hrms'
-      preLoaderRoute: typeof AuthenticatedHrmsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/employees': {
-      id: '/_authenticated/employees'
-      path: '/employees'
-      fullPath: '/employees'
-      preLoaderRoute: typeof AuthenticatedEmployeesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+    '/_authenticated/announcements': {
+      id: '/_authenticated/announcements'
+      path: '/announcements'
+      fullPath: '/announcements'
+      preLoaderRoute: typeof AuthenticatedAnnouncementsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/attendance': {
@@ -653,158 +604,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAttendanceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/announcements': {
-      id: '/_authenticated/announcements'
-      path: '/announcements'
-      fullPath: '/announcements'
-      preLoaderRoute: typeof AuthenticatedAnnouncementsRouteImport
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/reports/': {
-      id: '/_authenticated/reports/'
-      path: '/'
-      fullPath: '/reports/'
-      preLoaderRoute: typeof AuthenticatedReportsIndexRouteImport
-      parentRoute: typeof AuthenticatedReportsRoute
-    }
-    '/_authenticated/recruitment/': {
-      id: '/_authenticated/recruitment/'
-      path: '/'
-      fullPath: '/recruitment/'
-      preLoaderRoute: typeof AuthenticatedRecruitmentIndexRouteImport
-      parentRoute: typeof AuthenticatedRecruitmentRoute
-    }
-    '/_authenticated/payroll/': {
-      id: '/_authenticated/payroll/'
-      path: '/'
-      fullPath: '/payroll/'
-      preLoaderRoute: typeof AuthenticatedPayrollIndexRouteImport
-      parentRoute: typeof AuthenticatedPayrollRoute
-    }
-    '/_authenticated/it-assets/': {
-      id: '/_authenticated/it-assets/'
-      path: '/it-assets'
-      fullPath: '/it-assets/'
-      preLoaderRoute: typeof AuthenticatedItAssetsIndexRouteImport
+    '/_authenticated/employees': {
+      id: '/_authenticated/employees'
+      path: '/employees'
+      fullPath: '/employees'
+      preLoaderRoute: typeof AuthenticatedEmployeesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/employees/': {
-      id: '/_authenticated/employees/'
-      path: '/'
-      fullPath: '/employees/'
-      preLoaderRoute: typeof AuthenticatedEmployeesIndexRouteImport
-      parentRoute: typeof AuthenticatedEmployeesRoute
+    '/_authenticated/hrms': {
+      id: '/_authenticated/hrms'
+      path: '/hrms'
+      fullPath: '/hrms'
+      preLoaderRoute: typeof AuthenticatedHrmsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payroll': {
+      id: '/_authenticated/payroll'
+      path: '/payroll'
+      fullPath: '/payroll'
+      preLoaderRoute: typeof AuthenticatedPayrollRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/recruitment': {
+      id: '/_authenticated/recruitment'
+      path: '/recruitment'
+      fullPath: '/recruitment'
+      preLoaderRoute: typeof AuthenticatedRecruitmentRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/scan/$id': {
+      id: '/scan/$id'
+      path: '/scan/$id'
+      fullPath: '/scan/$id'
+      preLoaderRoute: typeof ScanIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/attendance/': {
       id: '/_authenticated/attendance/'
       path: '/'
       fullPath: '/attendance/'
       preLoaderRoute: typeof AuthenticatedAttendanceIndexRouteImport
-      parentRoute: typeof AuthenticatedAttendanceRoute
-    }
-    '/_authenticated/reports/payroll': {
-      id: '/_authenticated/reports/payroll'
-      path: '/payroll'
-      fullPath: '/reports/payroll'
-      preLoaderRoute: typeof AuthenticatedReportsPayrollRouteImport
-      parentRoute: typeof AuthenticatedReportsRoute
-    }
-    '/_authenticated/reports/headcount': {
-      id: '/_authenticated/reports/headcount'
-      path: '/headcount'
-      fullPath: '/reports/headcount'
-      preLoaderRoute: typeof AuthenticatedReportsHeadcountRouteImport
-      parentRoute: typeof AuthenticatedReportsRoute
-    }
-    '/_authenticated/recruitment/pipeline': {
-      id: '/_authenticated/recruitment/pipeline'
-      path: '/pipeline'
-      fullPath: '/recruitment/pipeline'
-      preLoaderRoute: typeof AuthenticatedRecruitmentPipelineRouteImport
-      parentRoute: typeof AuthenticatedRecruitmentRoute
-    }
-    '/_authenticated/payroll/summary': {
-      id: '/_authenticated/payroll/summary'
-      path: '/summary'
-      fullPath: '/payroll/summary'
-      preLoaderRoute: typeof AuthenticatedPayrollSummaryRouteImport
-      parentRoute: typeof AuthenticatedPayrollRoute
-    }
-    '/_authenticated/payroll/structures': {
-      id: '/_authenticated/payroll/structures'
-      path: '/structures'
-      fullPath: '/payroll/structures'
-      preLoaderRoute: typeof AuthenticatedPayrollStructuresRouteImport
-      parentRoute: typeof AuthenticatedPayrollRoute
-    }
-    '/_authenticated/it-assets/reports': {
-      id: '/_authenticated/it-assets/reports'
-      path: '/it-assets/reports'
-      fullPath: '/it-assets/reports'
-      preLoaderRoute: typeof AuthenticatedItAssetsReportsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/it-assets/register': {
-      id: '/_authenticated/it-assets/register'
-      path: '/it-assets/register'
-      fullPath: '/it-assets/register'
-      preLoaderRoute: typeof AuthenticatedItAssetsRegisterRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/it-assets/locations': {
-      id: '/_authenticated/it-assets/locations'
-      path: '/it-assets/locations'
-      fullPath: '/it-assets/locations'
-      preLoaderRoute: typeof AuthenticatedItAssetsLocationsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/it-assets/dashboard': {
-      id: '/_authenticated/it-assets/dashboard'
-      path: '/it-assets/dashboard'
-      fullPath: '/it-assets/dashboard'
-      preLoaderRoute: typeof AuthenticatedItAssetsDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/employees/new': {
-      id: '/_authenticated/employees/new'
-      path: '/new'
-      fullPath: '/employees/new'
-      preLoaderRoute: typeof AuthenticatedEmployeesNewRouteImport
-      parentRoute: typeof AuthenticatedEmployeesRoute
-    }
-    '/_authenticated/employees/departments': {
-      id: '/_authenticated/employees/departments'
-      path: '/departments'
-      fullPath: '/employees/departments'
-      preLoaderRoute: typeof AuthenticatedEmployeesDepartmentsRouteImport
-      parentRoute: typeof AuthenticatedEmployeesRoute
-    }
-    '/_authenticated/employees/$id': {
-      id: '/_authenticated/employees/$id'
-      path: '/$id'
-      fullPath: '/employees/$id'
-      preLoaderRoute: typeof AuthenticatedEmployeesIdRouteImport
-      parentRoute: typeof AuthenticatedEmployeesRoute
-    }
-    '/_authenticated/attendance/leave': {
-      id: '/_authenticated/attendance/leave'
-      path: '/leave'
-      fullPath: '/attendance/leave'
-      preLoaderRoute: typeof AuthenticatedAttendanceLeaveRouteImport
-      parentRoute: typeof AuthenticatedAttendanceRoute
-    }
-    '/_authenticated/attendance/holidays': {
-      id: '/_authenticated/attendance/holidays'
-      path: '/holidays'
-      fullPath: '/attendance/holidays'
-      preLoaderRoute: typeof AuthenticatedAttendanceHolidaysRouteImport
-      parentRoute: typeof AuthenticatedAttendanceRoute
-    }
-    '/_authenticated/attendance/history': {
-      id: '/_authenticated/attendance/history'
-      path: '/history'
-      fullPath: '/attendance/history'
-      preLoaderRoute: typeof AuthenticatedAttendanceHistoryRouteImport
       parentRoute: typeof AuthenticatedAttendanceRoute
     }
     '/_authenticated/attendance/balances': {
@@ -814,47 +674,152 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAttendanceBalancesRouteImport
       parentRoute: typeof AuthenticatedAttendanceRoute
     }
-    '/_authenticated/recruitment/candidates/': {
-      id: '/_authenticated/recruitment/candidates/'
-      path: '/candidates'
-      fullPath: '/recruitment/candidates/'
-      preLoaderRoute: typeof AuthenticatedRecruitmentCandidatesIndexRouteImport
-      parentRoute: typeof AuthenticatedRecruitmentRoute
+    '/_authenticated/attendance/history': {
+      id: '/_authenticated/attendance/history'
+      path: '/history'
+      fullPath: '/attendance/history'
+      preLoaderRoute: typeof AuthenticatedAttendanceHistoryRouteImport
+      parentRoute: typeof AuthenticatedAttendanceRoute
     }
-    '/_authenticated/payroll/payslips/': {
-      id: '/_authenticated/payroll/payslips/'
-      path: '/payslips'
-      fullPath: '/payroll/payslips/'
-      preLoaderRoute: typeof AuthenticatedPayrollPayslipsIndexRouteImport
-      parentRoute: typeof AuthenticatedPayrollRoute
+    '/_authenticated/attendance/holidays': {
+      id: '/_authenticated/attendance/holidays'
+      path: '/holidays'
+      fullPath: '/attendance/holidays'
+      preLoaderRoute: typeof AuthenticatedAttendanceHolidaysRouteImport
+      parentRoute: typeof AuthenticatedAttendanceRoute
     }
-    '/_authenticated/it-assets/requests/': {
-      id: '/_authenticated/it-assets/requests/'
-      path: '/it-assets/requests'
-      fullPath: '/it-assets/requests/'
-      preLoaderRoute: typeof AuthenticatedItAssetsRequestsIndexRouteImport
+    '/_authenticated/attendance/leave': {
+      id: '/_authenticated/attendance/leave'
+      path: '/leave'
+      fullPath: '/attendance/leave'
+      preLoaderRoute: typeof AuthenticatedAttendanceLeaveRouteImport
+      parentRoute: typeof AuthenticatedAttendanceRoute
+    }
+    '/_authenticated/employees/': {
+      id: '/_authenticated/employees/'
+      path: '/'
+      fullPath: '/employees/'
+      preLoaderRoute: typeof AuthenticatedEmployeesIndexRouteImport
+      parentRoute: typeof AuthenticatedEmployeesRoute
+    }
+    '/_authenticated/employees/$id': {
+      id: '/_authenticated/employees/$id'
+      path: '/$id'
+      fullPath: '/employees/$id'
+      preLoaderRoute: typeof AuthenticatedEmployeesIdRouteImport
+      parentRoute: typeof AuthenticatedEmployeesRoute
+    }
+    '/_authenticated/employees/departments': {
+      id: '/_authenticated/employees/departments'
+      path: '/departments'
+      fullPath: '/employees/departments'
+      preLoaderRoute: typeof AuthenticatedEmployeesDepartmentsRouteImport
+      parentRoute: typeof AuthenticatedEmployeesRoute
+    }
+    '/_authenticated/employees/new': {
+      id: '/_authenticated/employees/new'
+      path: '/new'
+      fullPath: '/employees/new'
+      preLoaderRoute: typeof AuthenticatedEmployeesNewRouteImport
+      parentRoute: typeof AuthenticatedEmployeesRoute
+    }
+    '/_authenticated/it-assets/': {
+      id: '/_authenticated/it-assets/'
+      path: '/it-assets'
+      fullPath: '/it-assets/'
+      preLoaderRoute: typeof AuthenticatedItAssetsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/recruitment/candidates/$id': {
-      id: '/_authenticated/recruitment/candidates/$id'
-      path: '/candidates/$id'
-      fullPath: '/recruitment/candidates/$id'
-      preLoaderRoute: typeof AuthenticatedRecruitmentCandidatesIdRouteImport
-      parentRoute: typeof AuthenticatedRecruitmentRoute
+    '/_authenticated/it-assets/dashboard': {
+      id: '/_authenticated/it-assets/dashboard'
+      path: '/it-assets/dashboard'
+      fullPath: '/it-assets/dashboard'
+      preLoaderRoute: typeof AuthenticatedItAssetsDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/payroll/payslips/$id': {
-      id: '/_authenticated/payroll/payslips/$id'
-      path: '/payslips/$id'
-      fullPath: '/payroll/payslips/$id'
-      preLoaderRoute: typeof AuthenticatedPayrollPayslipsIdRouteImport
+    '/_authenticated/it-assets/locations': {
+      id: '/_authenticated/it-assets/locations'
+      path: '/it-assets/locations'
+      fullPath: '/it-assets/locations'
+      preLoaderRoute: typeof AuthenticatedItAssetsLocationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/it-assets/register': {
+      id: '/_authenticated/it-assets/register'
+      path: '/it-assets/register'
+      fullPath: '/it-assets/register'
+      preLoaderRoute: typeof AuthenticatedItAssetsRegisterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/it-assets/reports': {
+      id: '/_authenticated/it-assets/reports'
+      path: '/it-assets/reports'
+      fullPath: '/it-assets/reports'
+      preLoaderRoute: typeof AuthenticatedItAssetsReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payroll/': {
+      id: '/_authenticated/payroll/'
+      path: '/'
+      fullPath: '/payroll/'
+      preLoaderRoute: typeof AuthenticatedPayrollIndexRouteImport
       parentRoute: typeof AuthenticatedPayrollRoute
     }
-    '/_authenticated/it-assets/requests/$id': {
-      id: '/_authenticated/it-assets/requests/$id'
-      path: '/it-assets/requests/$id'
-      fullPath: '/it-assets/requests/$id'
-      preLoaderRoute: typeof AuthenticatedItAssetsRequestsIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/_authenticated/payroll/structures': {
+      id: '/_authenticated/payroll/structures'
+      path: '/structures'
+      fullPath: '/payroll/structures'
+      preLoaderRoute: typeof AuthenticatedPayrollStructuresRouteImport
+      parentRoute: typeof AuthenticatedPayrollRoute
+    }
+    '/_authenticated/payroll/summary': {
+      id: '/_authenticated/payroll/summary'
+      path: '/summary'
+      fullPath: '/payroll/summary'
+      preLoaderRoute: typeof AuthenticatedPayrollSummaryRouteImport
+      parentRoute: typeof AuthenticatedPayrollRoute
+    }
+    '/_authenticated/recruitment/': {
+      id: '/_authenticated/recruitment/'
+      path: '/'
+      fullPath: '/recruitment/'
+      preLoaderRoute: typeof AuthenticatedRecruitmentIndexRouteImport
+      parentRoute: typeof AuthenticatedRecruitmentRoute
+    }
+    '/_authenticated/recruitment/pipeline': {
+      id: '/_authenticated/recruitment/pipeline'
+      path: '/pipeline'
+      fullPath: '/recruitment/pipeline'
+      preLoaderRoute: typeof AuthenticatedRecruitmentPipelineRouteImport
+      parentRoute: typeof AuthenticatedRecruitmentRoute
+    }
+    '/_authenticated/reports/': {
+      id: '/_authenticated/reports/'
+      path: '/'
+      fullPath: '/reports/'
+      preLoaderRoute: typeof AuthenticatedReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedReportsRoute
+    }
+    '/_authenticated/reports/headcount': {
+      id: '/_authenticated/reports/headcount'
+      path: '/headcount'
+      fullPath: '/reports/headcount'
+      preLoaderRoute: typeof AuthenticatedReportsHeadcountRouteImport
+      parentRoute: typeof AuthenticatedReportsRoute
+    }
+    '/_authenticated/reports/payroll': {
+      id: '/_authenticated/reports/payroll'
+      path: '/payroll'
+      fullPath: '/reports/payroll'
+      preLoaderRoute: typeof AuthenticatedReportsPayrollRouteImport
+      parentRoute: typeof AuthenticatedReportsRoute
+    }
+    '/_authenticated/employees/$id/edit': {
+      id: '/_authenticated/employees/$id/edit'
+      path: '/edit'
+      fullPath: '/employees/$id/edit'
+      preLoaderRoute: typeof AuthenticatedEmployeesIdEditRouteImport
+      parentRoute: typeof AuthenticatedEmployeesIdRoute
     }
     '/_authenticated/it-assets/assets/$id': {
       id: '/_authenticated/it-assets/assets/$id'
@@ -863,12 +828,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedItAssetsAssetsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/employees/$id/edit': {
-      id: '/_authenticated/employees/$id/edit'
-      path: '/edit'
-      fullPath: '/employees/$id/edit'
-      preLoaderRoute: typeof AuthenticatedEmployeesIdEditRouteImport
-      parentRoute: typeof AuthenticatedEmployeesIdRoute
+    '/_authenticated/it-assets/requests/': {
+      id: '/_authenticated/it-assets/requests/'
+      path: '/it-assets/requests'
+      fullPath: '/it-assets/requests/'
+      preLoaderRoute: typeof AuthenticatedItAssetsRequestsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/it-assets/requests/$id': {
+      id: '/_authenticated/it-assets/requests/$id'
+      path: '/it-assets/requests/$id'
+      fullPath: '/it-assets/requests/$id'
+      preLoaderRoute: typeof AuthenticatedItAssetsRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/payroll/payslips/': {
+      id: '/_authenticated/payroll/payslips/'
+      path: '/payslips'
+      fullPath: '/payroll/payslips/'
+      preLoaderRoute: typeof AuthenticatedPayrollPayslipsIndexRouteImport
+      parentRoute: typeof AuthenticatedPayrollRoute
+    }
+    '/_authenticated/payroll/payslips/$id': {
+      id: '/_authenticated/payroll/payslips/$id'
+      path: '/payslips/$id'
+      fullPath: '/payroll/payslips/$id'
+      preLoaderRoute: typeof AuthenticatedPayrollPayslipsIdRouteImport
+      parentRoute: typeof AuthenticatedPayrollRoute
+    }
+    '/_authenticated/recruitment/candidates/': {
+      id: '/_authenticated/recruitment/candidates/'
+      path: '/candidates'
+      fullPath: '/recruitment/candidates/'
+      preLoaderRoute: typeof AuthenticatedRecruitmentCandidatesIndexRouteImport
+      parentRoute: typeof AuthenticatedRecruitmentRoute
+    }
+    '/_authenticated/recruitment/candidates/$id': {
+      id: '/_authenticated/recruitment/candidates/$id'
+      path: '/candidates/$id'
+      fullPath: '/recruitment/candidates/$id'
+      preLoaderRoute: typeof AuthenticatedRecruitmentCandidatesIdRouteImport
+      parentRoute: typeof AuthenticatedRecruitmentRoute
     }
   }
 }
