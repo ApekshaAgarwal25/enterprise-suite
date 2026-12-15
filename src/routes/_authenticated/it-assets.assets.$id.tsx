@@ -2,10 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
 import {
   ArrowLeft, Edit2, Package, Tag, User, Calendar, DollarSign, Shield, Clipboard,
   Wrench, FileText, History, QrCode, MapPin, Monitor, HardDrive, Truck, XCircle,
-  Plus, Download, Upload,
+  Plus, Download, Upload, Trash2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/it-assets/assets/$id")({
@@ -50,7 +51,10 @@ function DetailItem({ icon: Icon, label, value, mono, highlight }: { icon: any; 
 
 function AssetProfile() {
   const { id } = Route.useParams();
-    const qrRef = useRef<HTMLDivElement>(null);
+  const qrRef = useRef<HTMLDivElement>(null);
+  const { roles } = useAuth();
+  const canEdit = roles.includes("admin") || roles.includes("it_head") || roles.includes("it_manager");
+  const [deletingInvoice, setDeletingInvoice] = useState(false);
   const [asset, setAsset] = useState<any>(null);
   const [assignments, setAssignments] = useState<any[]>([]);
   const [maintenanceLogs, setMaintenanceLogs] = useState<any[]>([]);
@@ -108,7 +112,7 @@ function AssetProfile() {
     }
   }
 
-    function downloadQR() {
+  function downloadQR() {
     const svg = qrRef.current?.querySelector("svg");
     if (!svg || !asset) return;
     const svgData = new XMLSerializer().serializeToString(svg);
@@ -130,6 +134,38 @@ function AssetProfile() {
       link.click();
     };
     img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
+  }
+
+  async function handleDeleteInvoice() {
+    if (!asset?.invoice_url) return;
+    if (!confirm("Delete this invoice? This cannot be undone.")) return;
+    setDeletingInvoice(true);
+    try {
+      const marker = "/asset-documents/";
+      const idx = asset.invoice_url.indexOf(marker);
+      const filePath = idx >= 0 ? decodeURIComponent(asset.invoice_url.slice(idx + marker.length)) : null;
+
+      const { data, error } = await (supabase as any)
+        .from("assets")
+        .update({ invoice_url: null, updated_at: new Date().toISOString() })
+        .eq("id", asset.id)
+        .select("id");
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        alert("You don't have permission to delete this invoice.");
+        return;
+      }
+      setAsset({ ...asset, invoice_url: null });
+
+      if (filePath) {
+        const { error: removeError } = await supabase.storage.from("asset-documents").remove([filePath]);
+        if (removeError) console.error("Invoice cleared, but the file could not be removed:", removeError);
+      }
+    } catch (err: any) {
+      alert("Could not delete invoice: " + (err?.message || "Unknown error"));
+    } finally {
+      setDeletingInvoice(false);
+    }
   }
 
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -342,9 +378,21 @@ function AssetProfile() {
                   <div>
                     <h3 className="text-sm font-medium text-gray-900 mb-3">Invoice</h3>
                     {asset.invoice_url ? (
-                      <a href={asset.invoice_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors">
-                        <FileText className="w-5 h-5 text-blue-600" /><span className="text-blue-700 font-medium">View Invoice</span><Download className="w-4 h-4 text-blue-600 ml-auto" />
-                      </a>
+                      <div className="flex items-center gap-2">
+                        <a href={asset.invoice_url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center gap-3 p-4 bg-blue-50 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors">
+                          <FileText className="w-5 h-5 text-blue-600" /><span className="text-blue-700 font-medium">View Invoice</span><Download className="w-4 h-4 text-blue-600 ml-auto" />
+                        </a>
+                        {canEdit && (
+                          <button
+                            onClick={handleDeleteInvoice}
+                            disabled={deletingInvoice}
+                            title="Delete invoice"
+                            className="p-4 text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50"
+                          >
+                            <Trash2 className="w-5 h-5" />
+                          </button>
+                        )}
+                      </div>
                     ) : (
                       <div className="text-sm text-gray-500 p-4 bg-gray-50 rounded-lg border border-gray-200">No invoice uploaded</div>
                     )}
@@ -373,13 +421,12 @@ function AssetProfile() {
                 <QRCodeSVG value={`${window.location.origin}/scan/${asset.id}`} size={180} level="H" includeMargin={false} />
               </div>
               <p className="text-sm text-gray-500 mt-3">Scan for asset ID: {asset.asset_id}</p>
-                            <button
+              <button
                 onClick={downloadQR}
                 className="mt-4 flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 <Download className="w-4 h-4" /> Download QR Code
               </button>
-            
             </div>
             <div className="mt-6 pt-6 border-t border-gray-200 space-y-3">
               <div className="flex justify-between text-sm"><span className="text-gray-500">Assignments</span><span className="font-medium text-gray-900">{assignments.length}</span></div>
