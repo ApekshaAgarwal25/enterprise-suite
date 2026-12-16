@@ -28,7 +28,7 @@ import {
 import { calcPayroll, defaultPF, formatCurrency } from "@/lib/payroll";
 
 export const Route = createFileRoute("/_authenticated/payroll/structures")({
-  component: () => (<RoleGuard allow={["admin"]}><StructuresPage /></RoleGuard>),
+    component: () => (<RoleGuard allow={["admin","hr"]}><StructuresPage /></RoleGuard>),
 });
 
 type Row = {

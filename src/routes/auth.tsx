@@ -18,7 +18,9 @@ const SHOW_GOOGLE = false;
 
 // ---- Demo logins shown on the page. Leave empty to hide the demo box. ----
 type DemoAccount = { label: string; email: string; password: string };
-const DEMO_ACCOUNTS: DemoAccount[] = [];
+const DEMO_ACCOUNTS: DemoAccount[] = [
+  { label: "HR + IT Head demo", email: "demo.hr@example.com", password: "demologin45@" },
+];
 
 export const Route = createFileRoute("/auth")({
   head: () => ({

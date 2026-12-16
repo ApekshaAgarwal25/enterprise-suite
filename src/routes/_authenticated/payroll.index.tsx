@@ -26,7 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { calcPayroll, firstOfMonth, formatCurrency, monthLabel } from "@/lib/payroll";
 
 export const Route = createFileRoute("/_authenticated/payroll/")({
-  component: () => (<RoleGuard allow={["admin"]}><MonthlyPayroll /></RoleGuard>),
+    component: () => (<RoleGuard allow={["admin","hr"]}><MonthlyPayroll /></RoleGuard>),
 });
 
 const MONTHS = [

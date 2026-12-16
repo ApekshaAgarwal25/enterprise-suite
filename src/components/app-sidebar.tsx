@@ -104,7 +104,7 @@ export function AppSidebar() {
               <div className="text-xs font-medium text-sidebar-foreground truncate">
                 {user?.user_metadata?.full_name || user?.email}
               </div>
-              <div className="text-[10px] text-sidebar-foreground/60 truncate">{roles[0] ?? "employee"}</div>
+              <div className="text-[10px] text-sidebar-foreground/60 truncate">{roles.filter((r) => r !== "employee").join(", ") || "employee"}</div>
             </div>
           )}
           <button onClick={handleSignOut} className="p-1.5 rounded-md text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors" title="Sign out">

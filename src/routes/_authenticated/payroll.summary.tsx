@@ -13,7 +13,7 @@ import {
 import { formatCurrency, monthLabel } from "@/lib/payroll";
 
 export const Route = createFileRoute("/_authenticated/payroll/summary")({
-  component: () => (<RoleGuard allow={["admin"]}><PayrollSummary /></RoleGuard>),
+    component: () => (<RoleGuard allow={["admin","hr"]}><PayrollSummary /></RoleGuard>),
 });
 
 const chartConfig = {

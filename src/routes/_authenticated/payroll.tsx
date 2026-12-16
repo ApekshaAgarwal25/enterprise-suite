@@ -9,10 +9,10 @@ export const Route = createFileRoute("/_authenticated/payroll")({
 });
 
 const tabs: { to: string; label: string; exact?: boolean; roles: Role[] }[] = [
-  { to: "/payroll", label: "Monthly Payroll", exact: true, roles: ["admin"] },
-  { to: "/payroll/structures", label: "Salary Structures", roles: ["admin"] },
+  { to: "/payroll", label: "Monthly Payroll", exact: true, roles: ["admin", "hr"] },
+  { to: "/payroll/structures", label: "Salary Structures", roles: ["admin", "hr"] },
   { to: "/payroll/payslips", label: "Payslips", roles: ["admin", "hr", "employee"] },
-  { to: "/payroll/summary", label: "Summary", roles: ["admin"] },
+  { to: "/payroll/summary", label: "Summary", roles: ["admin", "hr"] },
 ];
 
 function PayrollLayoutGuarded() {
