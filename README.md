@@ -143,4 +143,4 @@ Planned, not built yet:
 
 ## About
 
-Built by [Apeksha Agarwal](https://github.com/ApekshaAgarwal25) as a portfolio project. Built with AI-assisted development tools (Lovable, Bolt.new and Claude), and tested manually against the live database.
+Built by [Apeksha Agarwal](https://github.com/ApekshaAgarwal25) as a portfolio project. 
